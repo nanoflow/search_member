@@ -24,5 +24,22 @@ plugins/search_member/ below your Admidio installation, then install and enable 
 config.php, are then edited on the plugin's own preferences panel; a config.php from a previous
 installation is picked up automatically once when the plugin is updated.
 
+==== Update from version 2 (Admidio 5.x) ====
+The update happens in two steps, and the settings of the old config.php are carried over
+automatically:
+
+  - First update Admidio itself to 6.0. Its update moves adm_plugins/search_member, with the
+    config.php, to plugins/search_member.
+  - Then open *Administration → Extensions* and install the new version of this plugin, by
+    uploading its package or taking it from the plugin store. The plugin manager carries the
+    config.php of the old version over, and installing the plugin takes its settings into the
+    preferences of every organisation of the installation. From then on, edit the settings on
+    the plugin's own preferences panel; the old config.php is no longer read and is removed
+    after the settings were taken over.
+
+An installation without a config.php keeps the default settings. If you replace the files of
+the plugin by hand instead of using the plugin manager, the same takeover happens: leave the
+config.php in the plugin folder and install the plugin afterwards.
+
 ==== Contribution ====
 Contributions and feature requests are welcome
