@@ -34,18 +34,8 @@ final class UpdateStepsCode
     {
         LegacyConfig::import('search_member', array(
             'plg_show_names'  => array('search_member_show_names', 'intval'),
-            'plg_rolle_sql'   => array('search_member_roles_sql', array(self::class, 'roles')),
+            'plg_rolle_sql'   => array('search_member_roles_sql', array(LegacyConfig::class, 'roles')),
             'plg_search_city' => array('search_member_search_city', 'boolval')
         ));
-    }
-
-    /**
-     * The roles an old setting names. An empty list does not restrict the search.
-     * @param mixed $roles
-     * @return array<int,mixed>
-     */
-    public static function roles(mixed $roles): array
-    {
-        return is_array($roles) ? $roles : array();
     }
 }
