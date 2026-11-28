@@ -171,13 +171,17 @@ function searchMemberSearch(array $config, string $searchTerm): array
                 $displayName = $row['first_name'] . ' ' . $row['last_name'];
         }
 
+        // The name and the city are profile field values and therefore user input, and they are
+        // embedded in the HTML of the widget, so they have to be escaped.
+        $displayName = SecurityUtils::encodeHTML($displayName);
+
         $resultText = '<strong><a href="' . SecurityUtils::encodeUrl(
             ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php',
             array('user_uuid' => $row['usr_uuid'])
         ) . '" title="' . $gL10n->get('SYS_SHOW_PROFILE') . '">' . $displayName . '</a></strong>';
 
         if ($config['search_member_search_city'] && (string)$row['city'] !== '') {
-            $resultText .= ' (' . $row['city'] . ')';
+            $resultText .= ' (' . SecurityUtils::encodeHTML($row['city']) . ')';
         }
 
         $results[] = array('resultText' => $resultText);
