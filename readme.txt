@@ -12,8 +12,6 @@ and/or last name or the login name.
 
 If your organisation has members across multiple cities, you can include the city in the search.
 
-{{:en:plugins:search_member_screenshot.png?400|}}
-
 ==== Download ====
 The plugin is available at [[https://github.com/nanoflow/search_member]]
 
